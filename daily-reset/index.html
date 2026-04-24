@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="Daily Reset – Action-First Wellness Engine. Fastest path from Stressed to Centered." />
+  <title>Daily Reset</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div class="app" id="app">
+
+    <!-- HEADER -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <h1 class="app-title">Daily Reset</h1>
+        <p class="app-subtitle" id="greeting-sub">How are you feeling right now?</p>
+      </div>
+      <div class="streak-badge">
+        <span class="streak-flame" aria-label="streak">🔥</span>
+        <span class="streak-num" id="streak-count">0</span>
+      </div>
+    </header>
+
+    <!-- ============ MOOD ENTRY ============ -->
+    <section class="mood-section" id="mood-section" aria-label="Mood selection">
+      <p class="section-label">Current state</p>
+      <div class="mood-grid">
+
+        <button class="mood-btn" data-mood="stressed" data-color="#e89a7c"
+                onclick="App.selectMood('stressed')" aria-label="Stressed">
+          <span class="m-icon" aria-hidden="true">⚡</span>
+          <span class="m-name">Stressed</span>
+          <span class="m-desc">Overwhelmed, anxious</span>
+          <span class="m-dot"></span>
+        </button>
+
+        <button class="mood-btn" data-mood="distracted" data-color="#7eb8c8"
+                onclick="App.selectMood('distracted')" aria-label="Distracted">
+          <span class="m-icon" aria-hidden="true">🌀</span>
+          <span class="m-name">Distracted</span>
+          <span class="m-desc">Can't focus, scattered</span>
+          <span class="m-dot"></span>
+        </button>
+
+        <button class="mood-btn" data-mood="tired" data-color="#e8c97a"
+                onclick="App.selectMood('tired')" aria-label="Tired">
+          <span class="m-icon" aria-hidden="true">🌙</span>
+          <span class="m-name">Tired</span>
+          <span class="m-desc">Low energy, sluggish</span>
+          <span class="m-dot"></span>
+        </button>
+
+        <button class="mood-btn" data-mood="normal" data-color="#7ec8a4"
+                onclick="App.selectMood('normal')" aria-label="Normal">
+          <span class="m-icon" aria-hidden="true">✦</span>
+          <span class="m-name">Normal</span>
+          <span class="m-desc">Ready to flow</span>
+          <span class="m-dot"></span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ============ BREATHING MODULE ============ -->
+    <section class="module" id="mod-breathing" aria-label="Breathing module">
+      <div class="mod-header">
+        <button class="mod-back" onclick="App.goHome()" aria-label="Back">←</button>
+        <div>
+          <h2 class="mod-title" style="color:var(--accent-sage)">Breathing Room</h2>
+          <p class="mod-sub">1-minute reset · 4 cycles</p>
+        </div>
+      </div>
+
+      <div class="breath-container">
+        <div class="breath-ring-wrap" aria-live="polite" aria-atomic="true">
+          <div class="breath-ring" id="breath-ring">
+            <div class="breath-orb" id="breath-orb">
+              <span class="breath-word" id="breath-word">Inhale</span>
+            </div>
+          </div>
+        </div>
+        <div class="breath-timer" id="breath-timer" aria-live="polite">1:00</div>
+        <div class="breath-phase" id="breath-phase">Tap start to begin</div>
+        <div class="breath-cycles" id="breath-cycles" aria-label="Cycle progress">
+          <span class="cycle-dot" aria-label="Cycle 1"></span>
+          <span class="cycle-dot" aria-label="Cycle 2"></span>
+          <span class="cycle-dot" aria-label="Cycle 3"></span>
+          <span class="cycle-dot" aria-label="Cycle 4"></span>
+        </div>
+        <button class="action-btn sage" id="breath-start-btn"
+                onclick="Breathing.toggle()">Start</button>
+      </div>
+    </section>
+
+    <!-- ============ FOCUS TIMER MODULE ============ -->
+    <section class="module" id="mod-focus" aria-label="Focus timer module">
+      <div class="mod-header">
+        <button class="mod-back" onclick="App.goHome()" aria-label="Back">←</button>
+        <div>
+          <h2 class="mod-title" style="color:var(--accent-blue)">Focus Pulse</h2>
+          <p class="mod-sub">Pomodoro timer · deep work</p>
+        </div>
+      </div>
+
+      <div class="focus-display">
+        <div class="focus-time" id="focus-time" aria-live="polite">25:00</div>
+        <p class="focus-label-txt" id="focus-label-txt">Ready to focus</p>
+
+        <div class="preset-row" role="group" aria-label="Duration presets">
+          <button class="preset-btn selected" onclick="Focus.setPreset(25,this)">25 min</button>
+          <button class="preset-btn" onclick="Focus.setPreset(45,this)">45 min</button>
+          <button class="preset-btn" onclick="Focus.setPreset(90,this)">90 min</button>
+        </div>
+
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div class="progress-bar">
+            <div class="progress-fill" id="focus-bar" style="width:100%"></div>
+          </div>
+        </div>
+
+        <div class="focus-controls">
+          <button class="action-btn ghost" onclick="Focus.reset()">Reset</button>
+          <button class="action-btn blue" id="focus-start-btn" onclick="Focus.toggle()">Start</button>
+        </div>
+
+        <div class="pomodoro-row" id="pom-dots" aria-label="Completed pomodoros">
+          <span class="pom-dot"></span>
+          <span class="pom-dot"></span>
+          <span class="pom-dot"></span>
+          <span class="pom-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIRED MODULE ============ -->
+    <section class="module" id="mod-tired" aria-label="Recovery module">
+      <div class="mod-header">
+        <button class="mod-back" onclick="App.goHome(); Nap.stop();" aria-label="Back">←</button>
+        <div>
+          <h2 class="mod-title" style="color:var(--accent-amber)">Recover</h2>
+          <p class="mod-sub">Choose your reset</p>
+        </div>
+      </div>
+
+      <div class="tired-options" id="tired-choices">
+        <div class="tired-option" onclick="Nap.show()" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter')Nap.show()">
+          <span class="t-opt-icon" aria-hidden="true">😴</span>
+          <h3 class="t-opt-title">Power Nap</h3>
+          <p class="t-opt-desc">A 20-minute nap restores alertness and boosts performance without grogginess.</p>
+          <span class="t-opt-tag">20 min</span>
+        </div>
+        <div class="tired-option" onclick="Hydro.add(); App.showToast('💧 Water logged! +250ml')"
+             role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter'){Hydro.add();App.showToast('💧 Water logged! +250ml')}">
+          <span class="t-opt-icon" aria-hidden="true">💧</span>
+          <h3 class="t-opt-title">Hydrate Now</h3>
+          <p class="t-opt-desc">Dehydration causes fatigue. Drink a full glass and log it to your daily count.</p>
+          <span class="t-opt-tag">Instant boost</span>
+        </div>
+      </div>
+
+      <div class="nap-timer" id="nap-timer">
+        <div class="nap-time" id="nap-time-display" aria-live="polite">20:00</div>
+        <p class="nap-label" id="nap-phase">Close your eyes · rest</p>
+        <button class="action-btn amber" id="nap-btn" onclick="Nap.toggle()">Start Nap</button>
+      </div>
+    </section>
+
+    <!-- ============ DAILY FLOW / NORMAL ============ -->
+    <section class="module" id="mod-normal" aria-label="Daily flow">
+      <div class="mod-header">
+        <button class="mod-back" onclick="App.goHome()" aria-label="Back">←</button>
+        <div>
+          <h2 class="mod-title">Daily Flow</h2>
+          <p class="mod-sub">Your wellness toolkit</p>
+        </div>
+      </div>
+
+      <p class="daily-greeting" id="flow-greeting">Good day. Let's build momentum.</p>
+
+      <div class="daily-cards">
+        <div class="daily-card" onclick="App.showModule('breathing')" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter')App.showModule('breathing')">
+          <div class="daily-card-icon sage-bg" aria-hidden="true">🌿</div>
+          <div class="daily-card-info">
+            <span class="daily-card-name">Breathing Room</span>
+            <span class="daily-card-sub">1-minute calm reset</span>
+          </div>
+          <span class="daily-card-arrow" aria-hidden="true">›</span>
+        </div>
+
+        <div class="daily-card" onclick="App.showModule('focus')" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter')App.showModule('focus')">
+          <div class="daily-card-icon blue-bg" aria-hidden="true">⏱</div>
+          <div class="daily-card-info">
+            <span class="daily-card-name">Focus Pulse</span>
+            <span class="daily-card-sub">Pomodoro timer</span>
+          </div>
+          <span class="daily-card-arrow" aria-hidden="true">›</span>
+        </div>
+
+        <div class="daily-card" onclick="App.showModule('hydro')" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter')App.showModule('hydro')">
+          <div class="daily-card-icon blue-bg" aria-hidden="true">💧</div>
+          <div class="daily-card-info">
+            <span class="daily-card-name">Hydro Log</span>
+            <span class="daily-card-sub" id="hydro-status-flow">0 / 8 glasses today</span>
+          </div>
+          <span class="daily-card-arrow" aria-hidden="true">›</span>
+        </div>
+
+        <div class="daily-card" onclick="App.showModule('sleep')" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter')App.showModule('sleep')">
+          <div class="daily-card-icon lavender-bg" aria-hidden="true">🌙</div>
+          <div class="daily-card-info">
+            <span class="daily-card-name">Sleep Calculator</span>
+            <span class="daily-card-sub">Optimal bedtime windows</span>
+          </div>
+          <span class="daily-card-arrow" aria-hidden="true">›</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HYDRO MODULE ============ -->
+    <section class="module" id="mod-hydro" aria-label="Hydration logger">
+      <div class="mod-header">
+        <button class="mod-back" onclick="App.goHome()" aria-label="Back">←</button>
+        <div>
+          <h2 class="mod-title" style="color:var(--accent-blue)">Hydro Log</h2>
+          <p class="mod-sub">Daily water tracker</p>
+        </div>
+      </div>
+
+      <div class="hydro-center">
+        <div class="hydro-ring-wrap" aria-label="Hydration progress ring">
+          <svg class="hydro-svg" width="160" height="160" viewBox="0 0 160 160"
+               role="img" aria-label="Water intake ring">
+            <circle class="hydro-track" cx="80" cy="80" r="68"/>
+            <circle class="hydro-fill" id="hydro-circle" cx="80" cy="80" r="68"
+                    stroke-dasharray="427" stroke-dashoffset="427"/>
+          </svg>
+          <div class="hydro-center-text">
+            <span class="hydro-count" id="hydro-display" aria-live="polite">0</span>
+            <span class="hydro-unit">glasses</span>
+          </div>
+        </div>
+
+        <p class="hydro-goal">
+          Goal: <span id="hydro-goal-text">8 glasses</span> ·
+          <span id="hydro-ml">0 ml</span>
+        </p>
+
+        <button class="hydro-add-btn" onclick="Hydro.add()" aria-label="Add water glass">+</button>
+        <button class="ghost-sm-btn" onclick="Hydro.remove()" aria-label="Remove last entry">
+          Remove last
+        </button>
+
+        <div class="hydro-log">
+          <p class="hydro-log-title">Today's log</p>
+          <div class="hydro-dots" id="hydro-dots" aria-label="Water log dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLEEP MODULE ============ -->
+    <section class="module" id="mod-sleep" aria-label="Sleep calculator">
+      <div class="mod-header">
+        <button class="mod-back" onclick="App.goHome()" aria-label="Back">←</button>
+        <div>
+          <h2 class="mod-title" style="color:var(--accent-lavender)">Sleep Calculator</h2>
+          <p class="mod-sub">Based on 90-min sleep cycles</p>
+        </div>
+      </div>
+
+      <div class="sleep-form">
+        <p class="sleep-label">I need to wake up at</p>
+        <div class="time-pick">
+          <select class="time-select" id="wake-hour" aria-label="Hour"></select>
+          <span class="time-colon" aria-hidden="true">:</span>
+          <select class="time-select" id="wake-min" aria-label="Minute">
+            <option value="0">00</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
+          <select class="time-select" id="wake-ampm" aria-label="AM or PM">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+        <button class="action-btn lavender full-width" onclick="Sleep.calculate()">
+          Calculate bedtimes
+        </button>
+      </div>
+
+      <div id="sleep-results" aria-live="polite"></div>
+    </section>
+
+  </div><!-- /.app -->
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/breathing.js"></script>
+  <script src="js/focus.js"></script>
+  <script src="js/hydro.js"></script>
+  <script src="js/nap.js"></script>
+  <script src="js/sleep.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

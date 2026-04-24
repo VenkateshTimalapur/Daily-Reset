@@ -1,0 +1,81 @@
+/* ============================================================
+   base.css — Body, typography, global element styles
+   ============================================================ */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+/* Serif display class */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+/* Focus-visible ring for keyboard nav */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--r-full);
+}
+
+/* Section label style */
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-lg) 0;
+}
+
+/* Select elements */
+select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text);
+  padding: 10px 14px;
+  font-size: 18px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  appearance: none;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+select:hover {
+  border-color: var(--border-hover);
+}
+select:focus-visible {
+  border-color: var(--accent-blue);
+}

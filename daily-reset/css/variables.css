@@ -1,0 +1,74 @@
+/* ============================================================
+   variables.css — Design tokens for Daily Reset
+   ============================================================ */
+
+:root {
+  /* ── Colors ─────────────────────────────────────────────── */
+  --bg:              #0e0f17;
+  --bg2:             #161824;
+  --bg3:             #1e2030;
+  --card:            #1a1c2a;
+  --border:          rgba(255, 255, 255, 0.08);
+  --border-hover:    rgba(255, 255, 255, 0.18);
+
+  /* Text */
+  --text:            #e8e9f0;
+  --text-muted:      #7c7f99;
+  --text-dim:        #4a4d65;
+
+  /* Accent palette (muted pastels per PRD) */
+  --accent-sage:     #7ec8a4;
+  --accent-sage-bg:  rgba(126, 200, 164, 0.12);
+  --accent-sage-border: rgba(126, 200, 164, 0.3);
+  --accent-sage-dim: rgba(126, 200, 164, 0.08);
+
+  --accent-blue:     #7eb8c8;
+  --accent-blue-bg:  rgba(126, 184, 200, 0.12);
+  --accent-blue-border: rgba(126, 184, 200, 0.3);
+  --accent-blue-dim: rgba(126, 184, 200, 0.08);
+
+  --accent-amber:    #e8c97a;
+  --accent-amber-bg: rgba(232, 201, 122, 0.12);
+  --accent-amber-border: rgba(232, 201, 122, 0.2);
+
+  --accent-lavender: #a89ee8;
+  --accent-lavender-bg: rgba(168, 158, 232, 0.12);
+  --accent-lavender-border: rgba(168, 158, 232, 0.2);
+
+  --accent-coral:    #e89a7c;
+  --accent-coral-bg: rgba(232, 154, 124, 0.12);
+  --accent-coral-border: rgba(232, 154, 124, 0.25);
+
+  /* Danger/remove */
+  --danger:          #e87c7c;
+  --danger-bg:       rgba(232, 124, 124, 0.08);
+  --danger-border:   rgba(232, 124, 124, 0.15);
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-sans:   'DM Sans', system-ui, sans-serif;
+  --font-serif:  'DM Serif Display', Georgia, serif;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+
+  /* ── Radii ───────────────────────────────────────────────── */
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-full: 9999px;
+
+  /* ── Transitions ─────────────────────────────────────────── */
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.3s var(--ease);
+  --transition-fast: 0.15s var(--ease);
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md:  0 4px 20px rgba(0, 0, 0, 0.4);
+}

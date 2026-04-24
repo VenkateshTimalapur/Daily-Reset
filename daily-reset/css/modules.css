@@ -1,0 +1,394 @@
+/* ============================================================
+   modules.css — Styles for each wellness module
+   ============================================================ */
+
+/* ── BREATHING MODULE ─────────────────────────────────────── */
+.breath-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md) 0 var(--space-xl);
+}
+
+.breath-ring-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-bottom: var(--space-lg);
+}
+
+.breath-ring {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent-sage) 0%, transparent 0%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s linear;
+}
+
+.breath-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.breath-orb {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 38%,
+    rgba(126, 200, 164, 0.35),
+    rgba(126, 200, 164, 0.06)
+  );
+  border: 1px solid var(--accent-sage-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  z-index: 1;
+}
+
+.breath-word {
+  font-size: 13px;
+  color: var(--accent-sage);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.breath-timer {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.breath-phase {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+  min-height: 20px;
+  text-align: center;
+}
+
+/* ── FOCUS MODULE ─────────────────────────────────────────── */
+.focus-display {
+  text-align: center;
+  padding: var(--space-md) 0;
+}
+
+.focus-time {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -3px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.focus-label-txt {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-lg);
+  min-height: 18px;
+}
+
+.focus-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+/* ── TIRED / NAP MODULE ───────────────────────────────────── */
+.tired-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: var(--space-lg);
+}
+
+.tired-option {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.tired-option:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.t-opt-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+  display: block;
+  line-height: 1;
+}
+
+.t-opt-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.t-opt-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.t-opt-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--accent-amber);
+  border: 1px solid var(--accent-amber-border);
+  border-radius: var(--r-full);
+  padding: 2px 10px;
+  margin-top: 10px;
+}
+
+/* Nap Timer */
+.nap-timer {
+  display: none;
+  text-align: center;
+  padding: var(--space-xl) 0;
+}
+
+.nap-time {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.nap-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xl);
+  min-height: 18px;
+}
+
+/* ── HYDRO MODULE ─────────────────────────────────────────── */
+.hydro-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md) 0 var(--space-xl);
+}
+
+.hydro-ring-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: var(--space-md);
+}
+
+.hydro-svg {
+  transform: rotate(-90deg);
+}
+
+.hydro-track {
+  fill: none;
+  stroke: var(--bg3);
+  stroke-width: 10;
+}
+
+.hydro-fill {
+  fill: none;
+  stroke: var(--accent-blue);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hydro-center-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hydro-count {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1;
+}
+
+.hydro-unit {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.hydro-goal {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.hydro-goal span {
+  color: var(--accent-blue);
+}
+
+.hydro-add-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-blue-bg);
+  border: 2px solid var(--accent-blue-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 26px;
+  color: var(--accent-blue);
+  transition: background var(--transition), transform var(--transition);
+  margin-bottom: var(--space-sm);
+}
+
+.hydro-add-btn:hover  { background: rgba(126, 184, 200, 0.22); }
+.hydro-add-btn:active { transform: scale(0.93); }
+
+.hydro-log {
+  width: 100%;
+  background: var(--bg3);
+  border-radius: var(--r-md);
+  padding: 14px var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.hydro-log-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.hydro-dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.h-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: rgba(126, 184, 200, 0.06);
+  border: 1px solid rgba(126, 184, 200, 0.15);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.h-dot.filled {
+  background: rgba(126, 184, 200, 0.3);
+  border-color: rgba(126, 184, 200, 0.5);
+}
+
+/* ── SLEEP MODULE ─────────────────────────────────────────── */
+.sleep-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.sleep-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.time-pick {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.time-select {
+  flex: 1;
+}
+
+.time-colon {
+  font-size: 22px;
+  color: var(--text-muted);
+  font-weight: 300;
+  flex-shrink: 0;
+}
+
+.sleep-results-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.sleep-window {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px var(--space-md);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color var(--transition);
+}
+
+.sleep-window.recommended {
+  border-color: var(--accent-lavender-border);
+  background: color-mix(in srgb, var(--accent-lavender) 6%, var(--card));
+}
+
+.sleep-time {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text);
+  display: block;
+}
+
+.sleep-quality {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: block;
+}
+
+.sleep-cycles-badge {
+  font-size: 11px;
+  color: var(--accent-lavender);
+  background: var(--accent-lavender-bg);
+  border: 1px solid var(--accent-lavender-border);
+  border-radius: var(--r-full);
+  padding: 3px 12px;
+  flex-shrink: 0;
+}

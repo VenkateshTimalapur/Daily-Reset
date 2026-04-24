@@ -1,0 +1,323 @@
+/* ============================================================
+   components.css — Reusable UI components
+   ============================================================ */
+
+/* ── Mood Grid ───────────────────────────────────────────── */
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mood-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px 16px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition),
+              transform var(--transition),
+              background var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mood-btn:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.mood-btn.active {
+  border-color: var(--m-color, #7ec8a4);
+  background: color-mix(in srgb, var(--m-color, #7ec8a4) 12%, var(--card));
+}
+
+.mood-btn .m-icon {
+  font-size: 22px;
+  margin-bottom: 8px;
+  display: block;
+  line-height: 1;
+}
+
+.mood-btn .m-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  display: block;
+}
+
+.mood-btn .m-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: block;
+}
+
+.mood-btn .m-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--m-color, #7ec8a4);
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  opacity: 0.7;
+}
+
+/* ── Action Buttons ──────────────────────────────────────── */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg3);
+  transition: opacity var(--transition-fast),
+              transform var(--transition-fast),
+              border-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.action-btn:hover  { opacity: 0.85; }
+.action-btn:active { transform: scale(0.97); }
+
+.action-btn.full-width {
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+/* Color variants */
+.action-btn.sage {
+  background: var(--accent-sage-bg);
+  border-color: var(--accent-sage-border);
+  color: var(--accent-sage);
+}
+.action-btn.blue {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #0a1a1f;
+}
+.action-btn.amber {
+  background: var(--accent-amber-bg);
+  border-color: var(--accent-amber-border);
+  color: var(--accent-amber);
+}
+.action-btn.lavender {
+  background: var(--accent-lavender);
+  border-color: var(--accent-lavender);
+  color: #1a1630;
+}
+.action-btn.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Ghost small (destructive) */
+.ghost-sm-btn {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--r-sm);
+  color: var(--danger);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+  margin-top: var(--space-sm);
+}
+.ghost-sm-btn:hover { opacity: 0.8; }
+
+/* ── Progress Bar ────────────────────────────────────────── */
+.progress-bar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-lg);
+}
+
+.progress-bar {
+  width: 200px;
+  height: 5px;
+  background: var(--bg3);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), rgba(126,184,200,0.5));
+  border-radius: var(--r-full);
+  transition: width 1s linear;
+}
+
+/* ── Preset Row ──────────────────────────────────────────── */
+.preset-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: var(--space-lg);
+}
+
+.preset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.preset-btn.selected,
+.preset-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* ── Pomodoro Dots ───────────────────────────────────────── */
+.pomodoro-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: var(--space-sm);
+}
+
+.pom-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(126, 184, 200, 0.12);
+  border: 1px solid rgba(126, 184, 200, 0.25);
+  transition: background var(--transition), border-color var(--transition);
+  display: inline-block;
+}
+
+.pom-dot.filled {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+/* ── Cycle Dots ──────────────────────────────────────────── */
+.breath-cycles {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+}
+
+.cycle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-sage-border);
+  display: inline-block;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.cycle-dot.done {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+}
+
+/* ── Toast ───────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--bg3);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--r-md);
+  padding: 12px 20px;
+  font-size: 14px;
+  color: var(--text);
+  transition: transform var(--transition);
+  z-index: 1000;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Daily Flow Cards ────────────────────────────────────── */
+.daily-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.daily-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.daily-card:hover {
+  border-color: var(--border-hover);
+  transform: translateX(2px);
+}
+
+.daily-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sage-bg     { background: var(--accent-sage-bg); }
+.blue-bg     { background: var(--accent-blue-bg); }
+.lavender-bg { background: var(--accent-lavender-bg); }
+
+.daily-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.daily-card-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.daily-card-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.daily-card-arrow {
+  font-size: 20px;
+  color: var(--text-dim);
+}
+
+.daily-greeting {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+}
